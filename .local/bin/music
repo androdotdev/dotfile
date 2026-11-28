@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# ~/.local/bin/song  (chmod +x)
+# usage: song <url>          one song
+#        song -p <url>       whole playlist
+#        song -a <url>       playlist into its own folder (album)
+
+set -u
+mode=single
+case "${1:-}" in
+    -p) mode=playlist; shift ;;
+    -a) mode=album; shift ;;
+esac
+url="${1:?usage: song [-p|-a] <url>}"
+
+music="$HOME/Music"
+archive="$HOME/.local/share/ytdlp-archive.txt"
+mkdir -p "$HOME/.cache/ytdlp-tmp" "$(dirname "$archive")"
+
+args=(
+    -x --audio-format mp3 --audio-quality 0
+    --embed-metadata --embed-thumbnail
+    --download-archive "$archive"
+    --no-overwrites --ignore-errors
+    -P "temp:$HOME/.cache/ytdlp-tmp"
+)
+
+case $mode in
+    single)   args+=(--no-playlist -P "home:$music" -o "%(artist,uploader)s - %(title)s.%(ext)s") ;;
+    playlist) args+=(--yes-playlist -P "home:$music" -o "%(artist,uploader)s - %(title)s.%(ext)s") ;;
+    album)    args+=(--yes-playlist -P "home:$music" -o "%(playlist_title)s/%(playlist_index)02d - %(title)s.%(ext)s") ;;
+esac
+
+exec yt-dlp "${args[@]}" "$url"

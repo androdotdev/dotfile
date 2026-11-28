@@ -1,0 +1,6 @@
+.env
+*.key
+*.pem
+.config/rofi/images/
+*.bak
+*.backup

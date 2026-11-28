@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+selected=$(fuzzel --dmenu --prompt="Emoji: " \
+    < "$HOME/.config/emoji/emojis.txt")
+
+if [[ -n "$selected" ]]; then
+    emoji="${selected%% *}"
+    printf '%s' "$emoji" | wl-copy
+fi

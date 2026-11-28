@@ -1,0 +1,181 @@
+@import "colors/colors.css";
+
+* {
+    border: none;
+    border-radius: 10px;
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @on_surface_variant;
+}
+
+window#waybar > box {
+    margin: 6px 8px 0;
+}
+
+tooltip {
+    background: @surface;
+    color: @on_surface_variant;
+    border: 1px solid @outline;
+    border-radius: 8px;
+}
+
+tooltip label {
+    padding: 2px 4px;
+}
+
+/* shared capsule */
+#workspaces,
+#tray,
+#custom-cava,
+#mpris,
+#network,
+#pulseaudio,
+#battery,
+#clock,
+#custom-notification {
+    background: alpha(@surface_container_high, 0.92);
+    border: 1px solid alpha(@outline_variant, 0.6);
+    color: @on_surface_variant;
+    padding: 0 12px;
+    margin: 0 3px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* workspaces */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 3px 1px;
+    color: @outline;
+    background: transparent;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    color: @on_surface_variant;
+    background: alpha(@surface_container_highest, 0.9);
+}
+
+#workspaces button.active {
+    color: @surface;
+    background: @primary;
+    padding: 0 12px;
+}
+
+#workspaces button.urgent {
+    color: @surface;
+    background: @error;
+}
+
+/* tray */
+#tray {
+    padding: 0 10px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: alpha(@error, 0.3);
+}
+
+/* visualizer */
+#custom-cava {
+    color: @primary;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+#custom-cava.idle {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+}
+
+/* media */
+#mpris {
+    color: @secondary;
+}
+
+#mpris:hover {
+    background: @surface_container_highest;
+}
+
+#mpris.paused,
+#mpris.stopped {
+    color: @outline;
+}
+
+/* status */
+#network {
+    color: @primary;
+}
+
+#network.disconnected {
+    color: @error;
+}
+
+#pulseaudio {
+    color: @secondary;
+}
+
+#pulseaudio.muted {
+    color: @outline;
+}
+
+#battery {
+    color: @secondary;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @primary;
+}
+
+#battery.warning:not(.charging) {
+    color: @warning;
+}
+
+#battery.critical:not(.charging) {
+    color: @error;
+}
+
+#clock {
+    color: @on_surface_variant;
+}
+
+#custom-notification {
+    color: @on_surface_variant;
+    padding: 0 12px;
+}
+
+#custom-notification.notification,
+#custom-notification.dnd-notification {
+    color: @secondary;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification {
+    color: @warning;
+}
+
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover,
+#custom-notification:hover {
+    background: @surface_container_highest;
+}
